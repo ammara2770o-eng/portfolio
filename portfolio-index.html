@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ammara Cheema | UI/UX & Front-End Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0b0e;
+  --s1:#161318;
+  --s2:#1f1a22;
+  --ink:#f5efe6;
+  --mute:#a69c95;
+  --line:rgba(255,255,255,.09);
+  --gold:#d8a650;
+  --gold-soft:rgba(216,166,80,.12);
+  --ok:#7fd18b;
+  --bad:#e88792;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:30;background:rgba(13,11,14,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{font:700 22px "Cormorant Garamond",serif;letter-spacing:.04em;color:var(--gold);text-decoration:none}
+.links{display:flex;gap:22px;font-size:14px;font-weight:600;color:var(--mute)}
+.links a{text-decoration:none}
+.links a:hover{color:var(--ink)}
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--gold-soft);border:1px solid rgba(216,166,80,.35);color:var(--gold);font-size:13px;font-weight:700;margin-bottom:18px}
+.hero h1{font-size:clamp(42px,8vw,78px);max-width:15ch;margin-bottom:16px}
+.hero p{max-width:56ch;color:var(--mute);font-size:18px;margin-bottom:28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--gold);color:#1a1208;font-weight:800;font-size:15px;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:var(--s1);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.06)}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec-tag{color:var(--gold);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+h2{font-size:clamp(34px,5.5vw,52px);margin-bottom:12px}
+.lead{color:var(--mute);max-width:58ch;margin-bottom:32px}
+.case-card{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:28px}
+.case-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.case-head h3{font-size:34px;margin-bottom:6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pill{font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--s2);border:1px solid var(--line);color:var(--mute)}
+.compare{display:grid;grid-template-columns:1fr;gap:16px}
+.box{background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.box h4{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+.box.before h4{color:var(--bad)}
+.box.after h4{color:var(--ok)}
+.box ul{padding-left:18px;display:grid;gap:10px;color:#dfd7ce;font-size:15px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:22px;color:var(--gold);margin-bottom:4px}
+.stat span{font-size:13px;color:var(--mute)}
+.sprint-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.step{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:22px}
+.step-num{display:inline-block;font-weight:800;font-size:13px;color:var(--gold);margin-bottom:8px}
+.step h3{font-size:26px;margin-bottom:8px}
+.step p{font-size:14px;color:var(--mute)}
+.offer{background:linear-gradient(135deg,#1d1519,#141116);border:1px solid rgba(216,166,80,.35);border-radius:22px;padding:32px}
+.offer h2{margin-bottom:10px}
+.offer p{color:#d8cfc6;max-width:56ch;margin-bottom:22px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:24px}
+.slot{background:var(--s1);border:1px dashed rgba(255,255,255,.18);border-radius:16px;padding:18px}
+.slot b{color:var(--gold);font-size:14px}
+.slot p{font-size:13px;color:var(--mute);margin-top:4px}
+footer{padding:36px 0;text-align:center;color:var(--mute);font-size:14px}
+@media(min-width:780px){
+  .compare{grid-template-columns:1fr 1fr}
+  .case-card{padding:36px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">AMMARA CHEEMA</a>
+    <nav class="links">
+      <a href="#work">Case Study</a>
+      <a href="#process">7-Day Sprint</a>
+      <a href="#contact">Work With Me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">UI/UX Designer &amp; Interactive Front-End Builder</div>
+      <h1>Websites that turn local visitors into paying customers.</h1>
+      <p>I redesign slow, confusing local business websites into fast, mobile-first front-end experiences—complete with interactive pricing/discount tools and one-tap WhatsApp booking.</p>
+      <div class="cta-row">
+        <a class="btn" href="taopan/index.html" target="_blank">Launch Live Tao Pan Demo</a>
+        <a class="btn ghost" href="#work">Read the Case Study</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-tag">Featured Case Study 01</div>
+      <h2>Tao Pan — Modern Asian Dining Redesign</h2>
+      <p class="lead">An end-to-end UI/UX and front-end redesign concept created after auditing Tao Pan’s live site (taopan.pk) for mobile usability, visual consistency, and diner conversion.</p>
+
+      <div class="case-card">
+        <div class="case-head">
+          <div>
+            <h3>Solving Diner Friction Before They Book</h3>
+            <div class="meta">
+              <span class="pill">UI/UX Audit</span>
+              <span class="pill">Mobile-First Design</span>
+              <span class="pill">Interactive JS Calculator</span>
+              <span class="pill">WhatsApp Booking Flow</span>
+            </div>
+          </div>
+          <a class="btn" href="taopan/index.html" target="_blank">Open Live Prototype ↗</a>
+        </div>
+
+        <div class="compare">
+          <div class="box before">
+            <h4>Before — Audit of Live Site (taopan.pk)</h4>
+            <ul>
+              <li><strong>No Bank Discount Calculator:</strong> Pakistani diners rely on 15%–50% bank card promos, but guests had to guess final bills or check external terms manually.</li>
+              <li><strong>Duplicate Hero Banner Visual:</strong> The main banner repeated the same image asset twice, weakening first-impression credibility.</li>
+              <li><strong>Text-Only Menu Items:</strong> Dishes lacked food photography, forcing first-time visitors to guess portion style and presentation.</li>
+            </ul>
+          </div>
+
+          <div class="box after">
+            <h4>After — My Redesign &amp; Front-End Build</h4>
+            <ul>
+              <li><strong>Live Bank Savings Calculator:</strong> Users tap <em>+ Add</em> on dishes, pick their bank card (Bank Al Habib, HBL, MCB, Allied, BoP), and see exact discounts and caps in real time.</li>
+              <li><strong>Focused Visual Hierarchy:</strong> Dedicated hero photography paired with immediate actions (<em>Book a table</em> &amp; <em>Check bank savings</em>).</li>
+              <li><strong>Visual Dish Grid &amp; Branch Switcher:</strong> Category filters (Sushi, Starters, Wok), dish photos, and one-tap Lahore/Gujranwala WhatsApp reservations.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="stat"><b>5 Bank Cards</b><span>Automated discount &amp; cap math synced to order cart</span></div>
+          <div class="stat"><b>2 Branches</b><span>Instant Lahore &amp; Gujranwala toggle for hours &amp; booking</span></div>
+          <div class="stat"><b>100% Front-End</b><span>Zero heavy back-end needed—fast load on mobile data</span></div>
+        </div>
+      </div>
+
+      <div class="slots">
+        <div class="slot">
+          <b>Case Study Slot 02 — Open</b>
+          <p>Reserved for Clinic / Dental or Local Service Redesign Sprint.</p>
+        </div>
+        <div class="slot">
+          <b>Case Study Slot 03 — Open</b>
+          <p>Reserved for Salon, Real Estate, or Boutique E-Commerce Sprint.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-tag">How I Work</div>
+      <h2>The 7-Day Front-End Sprint</h2>
+      <p class="lead">Built for business owners who want a clean, live website without waiting months or dealing with agency delays.</p>
+      <div class="sprint-grid">
+        <div class="step">
+          <span class="step-num">DAY 1–2</span>
+          <h3>UX Audit &amp; Wireframe</h3>
+          <p>Identify what is costing you leads on your current site or Instagram page and map a clean mobile-first layout.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">DAY 3–5</span>
+          <h3>UI Design &amp; Build</h3>
+          <p>Design high-contrast visuals, interactive calculators or booking flows, and responsive front-end code.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">DAY 6–7</span>
+          <h3>Mobile QA &amp; Launch</h3>
+          <p>Test across phone screens, connect your WhatsApp inquiries, and publish to a fast live URL.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-bottom:0">
+    <div class="wrap">
+      <div class="offer">
+        <div class="sec-tag">Referral Portfolio Cohort</div>
+        <h2>Want a live redesign like Tao Pan for your business?</h2>
+        <p>I am taking on <strong>two select local businesses</strong> this month for a 7-day front-end sprint at an introductory portfolio rate—in exchange for a written testimonial, case study permission, and two warm introductions if you love the final site.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://wa.me/923705407149?text=Hi%20Ammara%2C%20I%20saw%20your%20Tao%20Pan%20case%20study%20and%20want%20to%20discuss%20a%20website%20redesign." target="_blank">Message on WhatsApp</a>
+          <a class="btn ghost" href="taopan/index.html" target="_blank">Test Tao Pan Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Ammara Cheema · UI/UX Design &amp; Front-End Prototyping</div>
+</footer>
+</body>
+</html>
